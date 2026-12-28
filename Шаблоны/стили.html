@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- Сравнение стилей на одном и том же содержимом. Не рекламный макет. Цвет фона будет работать с настоящим фото иначе. -->
+<link rel="stylesheet" href="/Материалы/Шрифты/fonts.css">
+<link rel="stylesheet" href="/Шаблоны/элементы.css">
+<link rel="stylesheet" href="/Шаблоны/стили.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#2b2b2f;width:1430px;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;font:600 20px -apple-system,sans-serif;color:#ccc}
+.tile{height:610px;overflow:hidden;border-radius:8px}
+.art{width:1080px;height:1350px;zoom:.42;background:var(--bg);color:var(--text);padding:72px;display:flex;flex-direction:column;gap:36px;font-family:var(--font-text)}
+.sp{flex:1}
+.art .facts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.art .f{padding:26px 30px;border:2px solid var(--line);border-radius:var(--radius);font:600 38px/1.2 var(--font-text)}
+</style>
+</head>
+<body>
+<template id="t">
+  <div class="headline" style="font-size:112px">Заголовок <span class="word-accent">макета</span> в этом стиле</div>
+  <div class="chip">Короткий оффер</div>
+  <div class="sp"></div>
+  <div class="facts"><div class="f">Первый факт</div><div class="f">Второй факт</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:30px"><div class="price-tag"><small>от</small>€1 200</div><div class="cta cta--accent">Узнать <i>↘</i></div></div>
+</template>
+<script>
+const S=[["st-premium","Премиум"],["st-neon","Неон"],["st-clean","Светлый чистый"],["st-editorial","Белая редакция"],["st-loud","Громкий цветной"],["st-warm","Тёплый в цвет продукта"]];
+const t=document.getElementById("t");
+for(const[c,n]of S){const d=document.createElement("div");d.innerHTML=`<div style="margin-bottom:8px">${n}</div><div class="tile"><div class="art ${c}"></div></div>`;d.querySelector(".art").append(t.content.cloneNode(true));document.body.append(d);}
+</script>
+</body>
+</html>

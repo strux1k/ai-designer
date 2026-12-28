@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- Компоновка «карта связей»: крупный заголовок с рукописным подчёркиванием, ниже тёмная карточка с сетью людей.
+     Тонкие линии между участниками, цветные ведут к двум выделенным портретам. Линии и портреты стоят по одним координатам в процентах,
+     поэтому 9:16 растягивает сеть без пересборки. Кружки-заглушки замени фото: background-image у .m и .t (только с разрешения людей). -->
+<link rel="stylesheet" href="/Шаблоны/база.css">
+<style>
+:root{--ink:#1B1F2A;--bg:#F3EFE8;--accent:#E2613B;--mark:#F4C95D}
+body{background:var(--bg);color:var(--ink);font-family:'Montserrat',sans-serif}
+.headline{font:800 84px/1.14 'Montserrat',sans-serif;letter-spacing:-.03em}
+.headline .line{display:block;white-space:nowrap}
+.net-card{position:relative;flex:1;margin-top:56px;border-radius:32px;background:var(--ink);overflow:hidden;box-shadow:0 30px 60px rgba(27,31,42,.2)}
+.net-card::before{content:"";position:absolute;width:760px;height:760px;left:76%;top:33%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(226,97,59,.35),rgba(226,97,59,0) 60%)}
+.net-card svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.net{stroke:rgba(255,255,255,.16);stroke-width:2;vector-effect:non-scaling-stroke}
+.path{stroke:var(--accent);stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.path-dash{stroke:var(--accent);stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.8}
+.m,.t{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 50% 38%,#C9CFDB 0 21%,transparent 22%),radial-gradient(circle at 50% 100%,#C9CFDB 0 42%,transparent 43%),#7D879B;background-size:cover;background-position:center}
+.m{width:104px;height:104px;border:4px solid var(--ink);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.t{border:6px solid var(--accent);box-shadow:0 0 0 10px rgba(226,97,59,.22),0 20px 40px rgba(0,0,0,.45)}
+.t.one{width:230px;height:230px;left:76%;top:33%}
+.t.two{width:160px;height:160px;left:79%;top:78%}
+html[data-format="9x16"] .wrap{padding:280px 72px 64px}
+html[data-format="9x16"] .m{width:120px;height:120px}
+html[data-format="9x16"] .t.one{width:260px;height:260px}
+html[data-format="9x16"] .t.two{width:180px;height:180px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="headline" data-key>
+    <span class="line">Заголовок <span data-hand="underline" data-hand-color="#E2613B" data-hand-width="6" data-hand-padding="0">в три</span></span>
+    <span class="line">строки про людей</span>
+    <span class="line">и связи</span>
+  </h1>
+  <div class="net-card">
+    <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <line x1="14" y1="22" x2="37" y2="12" class="net"/><line x1="14" y1="22" x2="25" y2="49" class="net"/><line x1="25" y1="49" x2="47" y2="40" class="net"/><line x1="37" y1="12" x2="47" y2="40" class="net"/><line x1="25" y1="49" x2="13" y2="79" class="net"/><line x1="13" y1="79" x2="39" y2="77" class="net"/><line x1="47" y1="40" x2="39" y2="77" class="net"/>
+      <line x1="47" y1="40" x2="76" y2="33" class="path-dash"/><line x1="37" y1="12" x2="76" y2="33" class="path"/><line x1="47" y1="40" x2="79" y2="78" class="path-dash"/><line x1="39" y1="77" x2="79" y2="78" class="path"/>
+    </svg>
+    <div class="m" style="left:14%;top:22%"></div><div class="m" style="left:37%;top:12%"></div><div class="m" style="left:25%;top:49%"></div>
+    <div class="m" style="left:47%;top:40%"></div><div class="m" style="left:13%;top:79%"></div><div class="m" style="left:39%;top:77%"></div>
+    <div class="t one"></div><div class="t two"></div>
+  </div>
+</div>
+<script src="/Шаблоны/lib/rough.js"></script><script src="/Шаблоны/lib/rough-notation.js"></script><script src="/Шаблоны/lib/hand.js"></script>
+<script src="/Шаблоны/база.js"></script>
+</body>
+</html>

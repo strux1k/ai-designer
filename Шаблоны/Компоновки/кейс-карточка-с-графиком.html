@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- Компоновка «кейс-карточка с графиком»: заголовок-вопрос, карточка с графиком роста и тремя цифрами, внизу оффер.
+     Все цифры здесь выдуманы для примера. На реальный макет ставь только настоящие цифры клиента. -->
+<link rel="stylesheet" href="/Шаблоны/база.css">
+<link rel="stylesheet" href="/Шаблоны/элементы.css">
+<style>
+:root{--bg:#10233A;--text:#fff;--accent:#FFB454;--accent-ink:#10233A;--second:#2F7BEA;--ink:#10233A;--card:#F6F3EC;--font-head:Montserrat,sans-serif;--font-text:Manrope,sans-serif;--radius:32px}
+body{background:var(--bg);color:var(--text);font-family:var(--font-text)}
+h1{font-size:98px}
+.sub{margin-top:24px;font:500 46px/1.25 var(--font-text)}
+.sub b,.offer b{font-weight:800}
+.card{background:var(--card);color:var(--ink);border-radius:var(--radius);padding:32px 36px;box-shadow:0 26px 70px rgba(0,0,0,.4)}
+.kicker{font:700 36px/1.2 var(--font-text)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;margin:20px 0 12px}
+.chart i{flex:1;background:#D6D9DE;border-radius:6px 6px 0 0}
+.chart i:last-child{background:var(--second)}
+.trend{display:flex;justify-content:space-between;font:700 36px/1 var(--font-text)}
+.trend b{color:var(--second);font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:24px;margin-top:24px;padding-top:22px;border-top:2px solid rgba(16,35,58,.16)}
+.grid b{display:block;font:800 58px/1.05 var(--font-head);letter-spacing:-.02em}
+.grid span{font:500 36px/1.15 var(--font-text)}
+.offer{margin-top:28px;border-radius:24px;background:var(--second);padding:28px 34px;font:600 40px/1.25 var(--font-text)}
+.bars{display:none}
+html[data-format="9x16"] h1{font-size:84px}
+html[data-format="9x16"] .sub{font-size:40px;margin-top:16px}
+html[data-format="9x16"] .card{margin-top:18px;padding:20px 28px}
+html[data-format="9x16"] .chart{height:90px;margin:12px 0 6px}
+html[data-format="9x16"] .grid{margin-top:12px;padding-top:12px}
+html[data-format="9x16"] .grid b{font-size:46px}
+html[data-format="9x16"] .offer{margin-top:16px;padding:18px 28px;font-size:36px}
+html[data-format="9x16"] .bars{display:flex;position:absolute;left:0;right:0;bottom:0;height:540px;align-items:flex-end;gap:10px;padding:0 20px;-webkit-mask-image:linear-gradient(to bottom,#000 30%,rgba(0,0,0,.35));mask-image:linear-gradient(to bottom,#000 30%,rgba(0,0,0,.35))}
+.bars i{flex:1;background:var(--second);border-radius:10px 10px 0 0}
+.bars i:last-child{background:var(--accent)}
+</style>
+</head>
+<body>
+<div class="bars" id="b"></div>
+<div class="wrap">
+  <h1 class="headline" data-key>Вопрос вашей <span class="mark mark--tilt">аудитории?</span></h1>
+  <div class="sub" data-key>Что вы делаете и для кого <b>от 00 €</b></div>
+  <div class="sp"></div>
+  <div class="card" data-key>
+    <div class="kicker">Кейс: тип бизнеса</div>
+    <div class="chart" id="c"></div>
+    <div class="trend"><span>00 заявок в месяц</span><b>000 заявок в месяц</b></div>
+    <div class="grid"><div><b>0 000</b><span>заявок</span></div><div><b>0,00 €</b><span>цена заявки</span></div><div><b>00%</b><span>дошли до покупки</span></div></div>
+  </div>
+  <div class="offer" data-key>Оффер одной фразой: <b>что получит человек</b> и что сделать</div>
+</div>
+<script>const L=[40,55,48,80,95,120,110,150,175,210,240,300],c=document.getElementById("c"),b=document.getElementById("b");for(const v of L){const i=document.createElement("i");i.style.height=v/300*100+"%";c.append(i);b.append(i.cloneNode());}</script>
+<script src="/Шаблоны/база.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- Витрина элементов: рендерится через chrome напрямую в размере 2000x2980. Не рекламный макет. Показана в стиле st-editorial. -->
+<link rel="stylesheet" href="/Материалы/Шрифты/fonts.css">
+<link rel="stylesheet" href="/Шаблоны/элементы.css">
+<link rel="stylesheet" href="/Шаблоны/стили.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:2000px;background:#17171b;color:#fff;font-family:Manrope,sans-serif;padding:50px}
+h2{font:700 30px Manrope;color:#8f8f99;margin:36px 0 22px;text-transform:uppercase;letter-spacing:.08em}
+h2:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:34px;align-items:center}
+.light{background:#f1eee7;color:#111;padding:34px;border-radius:24px}
+.t{font:800 96px/1.05 Manrope,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.tile{position:relative;width:400px;height:420px;border-radius:20px;overflow:hidden;background:linear-gradient(140deg,#28507a,#c98a4b)}
+.tile b{position:absolute;left:18px;top:14px;font:600 26px Manrope;z-index:5;text-shadow:0 1px 8px #000}
+</style>
+</head>
+<body class="st-editorial" style="--text:#fff">
+<h2>Кнопки</h2>
+<div class="row">
+  <div class="cta">Записаться <i>↘</i></div>
+  <div class="cta cta--accent">Узнать цену <i>↘</i></div>
+  <div class="cta cta--accent cta--glow">Оставить заявку <i>↓</i></div>
+  <div class="cta cta--square">Пройти тест <i>→</i></div>
+  <div class="link-sticker"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Подробнее</div>
+</div>
+<h2>Выделение в заголовке</h2>
+<div class="row" style="flex-direction:column;align-items:flex-start;gap:20px">
+  <div class="t">Нужны <span class="mark mark--tilt">окна?</span></div>
+  <div class="t"><span class="word-dim">Готовые</span> квартиры</div>
+  <div class="t">Окна <span class="word-accent">за 3 дня</span></div>
+  <div class="t">Ремонт <span class="word-grad">без пыли</span></div>
+  <div class="t word-glow">Со свечением <span class="over-title">плашка поверх</span></div>
+</div>
+<h2>Цены</h2>
+<div class="row">
+  <div class="price-tag"><small>от</small>€1 200</div>
+  <div><span class="price-old">5 100 €</span></div>
+  <div class="price-pair"><div><span>Старая цена</span>3 800 €</div><div><span>Новая цена</span>1 400 €</div></div>
+  <div class="big-num">36</div>
+  <div class="chip">Замер бесплатно</div>
+</div>
+<h2>Карточки и факты на фото</h2>
+<div class="row" style="background:linear-gradient(120deg,#1e4d6b,#b5763f);padding:34px;border-radius:24px;align-items:flex-start">
+  <div class="grid-2" style="width:620px"><div class="glass">Стекло, первая карточка</div><div class="glass">Стекло, вторая карточка</div><div class="glass">Третья</div><div class="glass">Четвёртая</div></div>
+  <div class="dark-box" style="width:320px">Тёмная плашка на фото</div>
+  <div class="outline-box pin" style="width:320px">Контур и метка</div>
+  <ul class="checks" style="width:420px"><li>Галочка цветом акцента</li><li>Второй факт</li></ul>
+</div>
+<h2>Слои и обработка фото</h2>
+<div class="row">
+  <div class="tile"><b>Затемнение снизу</b><div class="fade-bottom"></div></div>
+  <div class="tile"><b>Тонировка</b><div class="tint"></div></div>
+  <div class="tile" style="background:#0d0d10"><b>Свечение за героем</b><div class="glow-behind" style="width:260px;height:260px;left:70px;top:90px"></div></div>
+  <div class="tile"><b>Зерно</b><div class="grain" style="opacity:.6"></div></div>
+  <div class="tile" style="background:#222"><b>Рваный край</b><div class="torn" style="top:180px"></div><div style="position:absolute;left:0;right:0;top:268px;bottom:0;background:#fff"></div></div>
+  <div class="tile" style="background:#f1eee7"><b style="color:#111;text-shadow:none">Дуга снизу</b><div class="arc-bottom"></div></div>
+</div>
+</body>
+</html>

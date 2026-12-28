@@ -1,0 +1,20 @@
+/* Основа макета. Холст всегда точного размера, формат задаёт ?f=4x5|9x16|1x1 (см. база.js). */
+@import url("/Материалы/Шрифты/fonts.css");
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+:root{--w:1080px;--h:1350px;--pad-x:72px;--pad-top:64px;--pad-bottom:72px}
+html[data-format="9x16"]{--h:1920px;--pad-top:270px;--pad-bottom:670px}
+html[data-format="1x1"]{--h:1080px}
+html,body{width:var(--w);height:var(--h);overflow:hidden}
+body{position:relative}
+
+/* Рабочее поле с отступами под формат. В 9:16 отступы равны зонам интерфейса Reels. */
+.wrap{position:absolute;inset:0;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:flex;flex-direction:column}
+.sp{flex:1}
+
+/* Показать и скрыть элемент в конкретном формате */
+html[data-format="9x16"] .only-feed,html[data-format="4x5"] .only-story,html[data-format="1x1"] .only-story{display:none!important}
+
+/* Зоны интерфейса (включаются ?guides=1 или флагом рендера --guides) */
+.qa-zone{position:absolute;left:0;right:0;background:rgba(255,0,80,.28);z-index:9999;font:600 22px/1 sans-serif;color:#fff;padding:10px;pointer-events:none}
+.qa-side{position:absolute;top:0;bottom:0;width:65px;background:rgba(255,0,80,.18);z-index:9999;pointer-events:none}
