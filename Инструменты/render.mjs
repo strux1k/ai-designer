@@ -70,7 +70,7 @@ await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const PORT = server.address().port;
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "ad-designer-chrome-"));
-const baseArgs = ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check", "--force-device-scale-factor=1", "--allow-pre-commit-input", `--user-data-dir=${profile}`];
+const baseArgs = ["--headless=new", "--use-mock-keychain", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check", "--force-device-scale-factor=1", "--allow-pre-commit-input", `--user-data-dir=${profile}`];
 
 // Синхронный запуск заблокировал бы сервер в этом же процессе, поэтому Chrome запускаем асинхронно
 function chrome(args) {
